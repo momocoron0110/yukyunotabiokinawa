@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>悠久の旅 沖縄</title>
+    <meta name="description"
+        content="沖縄本島・宮古島・石垣島など、離島を含む特別な旅をご提案する「悠久の旅沖縄」。歴史・文化・自然・スピリチュアルな体験を通して、ここにしかない“時を感じる旅”をあなたへ。モデルコースのご提案やカスタムプランにも対応しています。">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="img/icon1.png">
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="pc-bg">
+        <div class="logo fadein">
+            <img src="img/悠久の旅沖縄ロゴ.png" alt="ロゴ">
+        </div>
+
+        <div class="fadein">
+            <p class="sub-title">
+                旅は心の奥にしまっていた思いや感覚を、<br>
+                そっと解き放つ特別な時間、</p>
+
+            <p>そんな旅を一緒に紡いでいけたら、<br>
+                これほど嬉しいことはありません。<br>
+                あなたが次に踏み出すその一歩が<br>
+                これまでで一番あなたらしい旅になりますように。</p>
+
+            <p>「悠久の旅沖縄」は<br>
+                心を込めてその旅路をお手伝いいたします。</p>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header>
+            <div class="logo">
+                <a href="/index.html"><img src="img/悠久の旅沖縄ロゴ.png" alt="ロゴ"></a>
+            </div>
+
+            <nav id="nav">
+                <ul>
+                    <li><a href="/index.html">Top<br><span>トップ</span></a></li>
+                    <li><a href="/plan.html">Plan<br><span>プランづくり</span></a></li>
+                    <li><a href="#">Contact<br><span>お問い合わせ</span></a></li>
+                    <li><a href="/company.html">Company<br><span>会社概要</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div id="mask"></div>
+        </header>
+
+
+        <main>
+            <h1 class="main-text">
+                悠久の旅 沖縄<br>
+                <span>時を感じる、心に残る特別な沖縄体験を</span>
+            </h1>
+
+            <ul class="main-visual">
+                <li><video src="img/sea.mp4" autoplay muted loop playsinline></video></li>
+                <li><video src="img/haibisukasu.mp4" autoplay muted loop playsinline></video></li>
+                <li><video src="img/himawari.mp4" autoplay muted loop playsinline></video></li>
+                <li><video src="img/favicon.mp4" autoplay muted loop playsinline></video></li>
+                <li><video src="img/sea2.mp4" autoplay muted loop playsinline></video></li>
+            </ul>
+
+            <div class="container">
+                <!-- ▼ ここから concept（波アニメ込み） ▼ -->
+                <section class="concept wave-section">
+                    <!-- 上の波 -->
+                    <div class="wave wave--top" aria-hidden="true">
+                        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+                            <defs>
+                                <!-- 穏やかな波形：必要なら座標を調整してください -->
+                                <path id="wavePath" d="M0,70 
+            C180,110 300,30 480,60
+            C660,90 780,5 960,40
+            C1140,75 1260,20 1440,70
+            L1440,140 L0,140 Z" />
+                            </defs>
+                            <!-- 2枚並べて200%幅にして無限ループ -->
+                            <g class="wave-move">
+                                <use href="#wavePath"></use>
+                                <use href="#wavePath" x="1440"></use>
+                            </g>
+                            <!-- 奥行き用のレイヤー（少し遅く＆薄く） -->
+                            <g class="wave-move slow fade">
+                                <use href="#wavePath"></use>
+                                <use href="#wavePath" x="1440"></use>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 既存テキスト -->
+                    <h2 class="main-theme">目に見えない“沖縄の奥深さ”に<br>触れる旅をお届けします</h2>
+                    <p>
+                        日常の喧騒から少し離れて<br>
+                        自分の心に耳を傾ける<br>
+                        本当の自分と向き合う時間。
+                    </p>
+                    <p>
+                        あなたが次に踏み出すその一歩が<br>
+                        これまでで一番あなたらしい旅になりますように。
+                    </p>
+
+                    <!-- 下の波（上下反転して再利用） -->
+                    <div class="wave wave--bottom" aria-hidden="true">
+                        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+                            <defs>
+                                <path id="wavePathB" d="M0,70 
+            C180,110 300,30 480,60
+            C660,90 780,5 960,40
+            C1140,75 1260,20 1440,70
+            L1440,140 L0,140 Z" />
+                            </defs>
+                            <g class="wave-move">
+                                <use href="#wavePathB"></use>
+                                <use href="#wavePathB" x="1440"></use>
+                            </g>
+                            <g class="wave-move slow fade">
+                                <use href="#wavePathB"></use>
+                                <use href="#wavePathB" x="1440"></use>
+                            </g>
+                        </svg>
+                    </div>
+                </section>
+                <!-- ▲ ここまで concept（波アニメ込み） ▲ -->
+
+
+                <section class="news">
+                    <div class="fadein">
+                        <h3 class="sec-title fadein">
+                            <p class="sec-title_main">News</p>
+                            <p class="sec-title_sub">お知らせ</p>
+                        </h3>
+                        <dl>
+                            <dt>2025/10/07</dt>
+                            <dd><a href="#">Information</a></dd>
+                            <dt>2025/10/07</dt>
+                            <dd><a href="#">Information</a></dd>
+                        </dl>
+
+                        <div class="btn">
+                            <a href="#">more</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="plan">
+                    <div class="fadein">
+                        <h3 class="sec-title">
+                            <p class="sec-title_main">Plan</p>
+                            <p class="sec-title_sub">癒しと発見の沖縄へ</p>
+                        </h3>
+                        <div class="outer">
+                            <ul>
+                                <li>
+                                    <a href="moreplan1.html">
+                                        <img src="img/isigakisea.jpg" alt="沖縄">
+                                        <span class="arrow"></span>
+                                        <p>沖縄本島大満足！プラン</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="moreplan1.html">
+                                        <img src="img/planrekisibunkazai.jpg" alt="沖縄">
+                                        <span class="arrow"></span>
+                                        <p>歴史と文化に触れる旅</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="moreplan1.html">
+                                        <img src="img/sealady.jpg" alt="沖縄">
+                                        <span class="arrow"></span>
+                                        <p>日本最南端！ゆったり楽しむ島時間</p>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="btn">
+                                <a href="plan.html">more plan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="voice">
+                    <div class="fadein">
+                        <h3 class="sec-title">
+                            <p class="sec-title_main">Voice</p>
+                            <p class="sec-title_sub">お客様のエピソード</p>
+                        </h3>
+                        <div class="outer">
+                            <ul>
+                                <li>
+                                    <img src="img/voice1.webp" alt="女性アイコン">
+                                    <p class="name">50代 女性</p>
+                                    <p class="title">
+                                        旅先で、時間の流れが変わったように感じました
+                                    </p>
+                                    <p class="text">
+                                        夫婦でのんびりとした旅をしたいと思い相談しましたが、案内された場所はどこも“観光地”というより“時の止まった空間”のようで…。やんばるの森の奥で風の音を聞いたり、集落の小さな御嶽で地元の方の話を聞いたり…。何もしない時間の贅沢さを感じた旅でした。
+                                    </p>
+                                </li>
+                                <li>
+                                    <img src="img/voice2.webp" alt="男性アイコン">
+                                    <p class="name">40代 男性</p>
+                                    <p class="title">
+                                        子どもたちが“また行きたい！”と大興奮でした
+                                    </p>
+                                    <p class="text">
+                                        ビーチだけでなく、シュノーケリング体験や島のおばあとのおやつ作り、星空観察など、五感で楽しむ体験が盛りだくさん！
+                                        子どもたちが「ここに住みたい！」と言っていたのが嬉しかったですね。地元の方と触れ合う機会も多く、親としても嬉しい旅になりました。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                </section>
+
+                <section class="faq">
+                    <div class="fadein">
+                        <h3 class="sec-title">
+                            <p class="sec-title_main">FAQ</p>
+                            <p class="sec-title_sub">よくあるご質問</p>
+                        </h3>
+                        <div class="outer">
+                            <dl>
+                                <dt>Q 初めての沖縄旅行でも相談できますか？</dt>
+                                <dd>はい、もちろんです。初めての沖縄でもご安心ください。ご希望やご不安、ご興味などを丁寧にお聞きしたうえで、ぴったりの旅をご提案します。観光地に加えて、あまり知られていない“沖縄の奥深さ”にもふれていただける旅をお届けしています。
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>Q モデルコースの内容は変更できますか？</dt>
+                                <dd>はい、お客様に合わせてカスタマイズ可能です。モデルコースは参考例としてご用意しておりますが、ご興味のある分野（自然・文化・歴史・スピリチュアル体験など）に応じて、自由に組み替えることができます。ご年齢や体力、ご旅行の目的なども踏まえてご提案いたします。
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>Q 一人旅でも利用できますか？</dt>
+                                <dd>はい、多くの方が一人旅でご参加いただいています。特に「自分と向き合いたい」「癒されたい」「スピリチュアルな体験をしてみたい」という方から好評です。安心して旅を楽しんでいただけるよう、事前のご相談から旅程のご案内まで丁寧にサポートいたします。
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>Q 離島（宮古島・石垣島）への手配もできますか？</dt>
+                                <dd>はい、沖縄本島はもちろん、宮古島・石垣島などの離島にも対応しています。航空券・宿泊・現地での移動・体験アクティビティまで、すべてワンストップでご提案可能です。島ならではの時間をゆったりとお楽しみください。
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>Q 旅行のキャンセルや変更は可能ですか？</dt>
+                                <dd>はい、可能です。ただし時期によりキャンセル料が発生する場合があります。詳細はお申し込み時にご案内しておりますが、台風などの自然災害や体調不良など、やむを得ない場合も含め、柔軟に対応しております。
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer_mainpage">
+            <div class="footer-inner">
+                <div class="adress">
+                    <p>〒900-0013<br>
+                        沖縄県那覇市牧志3丁目13番11号<br>
+                        アリエッタミオナ404号</p>
+                </div>
+
+                <div class="tel">
+                    <span>TEL</span>
+                    <p>0120-777-776</p>
+                </div>
+
+            </div>
+            <ul class="sns">
+                <li><a href="https://www.instagram.com/yukyunotabi"><img src="img/instagram_icon.jpg"
+                            alt="インスタグラムアイコン"></a></li>
+                <li><a href="https://www.tiktok.com/@yukyunotabi"><img src="img/tictok_icon.jpg" alt="TICTOKアイコン"></a>
+                </li>
+                <li><a href="https://www.youtube.com/@%E6%82%A0%E4%B9%85%E3%81%AE%E6%97%85%E6%B2%96%E7%B8%84"><img
+                            src="img/youtube_icon.jpg" alt="YOUTUBEアイコン"></a></li>
+            </ul>
+            <img class="footer-logo" src="img/悠久の旅沖縄ロゴ.png" alt="ロゴ">
+        </footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

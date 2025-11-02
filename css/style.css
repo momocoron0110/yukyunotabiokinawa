@@ -1,0 +1,1223 @@
+@charset "UTF-8";
+
+body {
+    color: #15114F;
+    font-family: "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+
+img {
+    width: 100%;
+    vertical-align: bottom;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+
+
+
+
+
+
+/* -------------------------------------------------
+pc-bg
+------------------------------------------------- */
+
+.pc-bg {
+    background-color: #faffef;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    z-index: -10;
+    background-image: url(../img/yukurun1.png);
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    animation: fall 15s infinite linear;
+}
+
+@keyframes fall {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: -900px 1000px;
+    }
+}
+
+
+
+.pc-bg .logo {
+    width: 300px;
+    margin: 30px 60px 0;
+}
+
+.pc-bg p {
+    padding-bottom: 20px;
+    margin-left: 80px;
+    font-size: 14px;
+    color: white;
+
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.pc-bg .sub-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    padding: 20px 130px;
+    font-size: 24px;
+    color: white;
+
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.pc-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -20;
+}
+
+
+/* -------------------------------------------------
+スマホ画面
+-------------------------------------------------- */
+
+.wrapper {
+    max-width: 520px;
+    margin: 0 auto;
+
+    position: relative;
+    border-radius: 15px;
+
+    /* box-shadow: 0 8px 20px rgba(250, 250, 250, 0.2); */
+    border-radius: 50px 50px 0 0;
+}
+
+
+.wrapper .logo {
+    width: 124px;
+    top: 10px;
+    z-index: 30;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    z-index: 50;
+    z-index: 50px;
+}
+
+
+
+
+
+/*---------------------------------------------------
+ハンバーガ
+-------------------------------------------------- */
+
+.hamburger {
+    position: fixed;
+    top: -35px;
+    right: -35px;
+    width: 100px;
+    height: 100px;
+
+    background: rgba(7, 50, 179, 0.2);
+    border-radius: 50%;
+
+    align-items: center;
+    justify-content: center;
+
+
+    cursor: pointer;
+    display: none;
+    z-index: 20;
+    transition: all 0.4s ease;
+    transform-origin: center center;
+}
+
+
+.hamburger:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+.hamburger span {
+    position: absolute;
+    top: 60px;
+    right: 50px;
+    width: 30px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+}
+
+
+.hamburger span:nth-child(1) {
+    transform: translateY(-7px);
+}
+
+.hamburger span:nth-child(2) {
+    transform: translateY(0);
+}
+
+.hamburger span:nth-child(3) {
+    transform: translateY(7px);
+}
+
+
+/* ハンバーガーを×にする */
+.open .hamburger span:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+.open .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.open .hamburger span:nth-child(3) {
+    transform: rotate(-45deg);
+}
+
+
+
+/* ------------------------------------------------
+マスク
+------------------------------------------------ */
+
+#mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: -50;
+}
+
+.open #mask {
+    opacity: 0.7;
+    visibility: visible;
+}
+
+
+
+
+/* -----------------------------------------------
+nav
+------------------------------------------------ */
+
+#nav {
+    position: fixed;
+    top: 200px;
+    right: 150px;
+    width: 250px;
+    height: 100vh;
+    
+}
+
+#nav ul li {
+    padding-bottom: 40px;
+    font-size: 30px;
+    text-align: center;
+}
+
+#nav ul li a {
+    font-size: 22px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    color: #ffffff;
+}
+
+#nav ul li a span {
+    font-size: 14px;
+    display: block;
+}
+
+#nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+
+#nav ul li a:hover::after {
+    transform: scaleX(1);
+}
+
+
+
+
+
+/*  ----- responsive ------ */
+
+@media (max-width:1024px) {
+    .pc-bg {
+        display: none;
+    }
+
+    .wrapper {
+        max-width: 100%;
+        border: 0px;
+        background-image: url(../img/yukurun1.png);
+        background-size: 400px 400px;
+        background-repeat: repeat;
+        animation: fall 15s infinite linear;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .open nav{
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+
+
+
+/* ------------------------------------------------------------
+main
+------------------------------------------------------------- */
+
+
+/* ---mainvisual---- */
+
+.main-visual li {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0;
+
+    animation: fade 20s infinite;
+}
+
+.main-visual li:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.main-visual li:nth-of-type(2) {
+    animation-delay: 5s;
+}
+
+.main-visual li:nth-of-type(3) {
+    animation-delay: 10s;
+}
+
+
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    45% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+.main-visual li video {
+    height: 100vh;
+    width: 100%;
+    object-fit: cover;
+    position: relative;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 50px 50px 0 0;
+}
+
+.main-text {
+    font-size: 1.9rem;
+    position: absolute;
+    top: 400px;
+    text-align: center;
+    left: 80px;
+    z-index: 10;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4)
+}
+
+.main-text span {
+    display: block;
+    padding-top: 10px;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4)
+}
+
+
+/* responsive */
+
+@media (max-width:1024px) {
+
+    .main-visual li video {
+        border-radius: 0px;
+    }
+}
+
+
+
+
+
+/* ------------------------------------------------------------
+共通
+------------------------------------------------------------- */
+
+.fadein {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.fadein.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section {
+    padding: 50px 0;
+}
+
+
+/* ---container--- */
+.container {
+    position: relative;
+    top: 100vh;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ---outer--- */
+.outer {
+    padding: 0 50px;
+}
+
+
+/* ---sec-title--- */
+.sec-title {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.sec-title_main {
+    font-size: 30px;
+    font-weight: 100;
+}
+
+.sec-title_sub {
+    font-size: 14px;
+    padding-top: 6px;
+}
+
+/* h4 下層ページのタイトル下の擬似要素 */
+
+.title-wrap {
+    text-align: center;
+}
+
+h4 {
+    position: relative;
+    display: inline-block;
+    font-size: 24px;
+}
+
+h4::before {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: #80A4E2;
+    position: absolute;
+    bottom: -15px;
+    left: 0px;
+}
+
+
+
+/* ---btn--- */
+.btn a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    color: #ffffff;
+    width: 100px;
+    font-size: 16px;
+    border-radius: 16px;
+    background-color: #699AB8;
+    padding: 7px 0;
+    transition: all 0.3s ease;
+}
+
+.btn a:hover {
+    background-color: #8fc1e3;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ------------------------------------------------------------
+concept
+------------------------------------------------------------- */
+
+
+.concept {
+    background-color: #AAD7F0;
+
+}
+
+.concept .main-theme {
+    font-size: 22px;
+    padding: 26px 20px;
+}
+
+.concept p {
+    font-size: 14px;
+    padding: 5px 20px;
+}
+
+
+
+/* ------------------------------------------------------------
+news
+------------------------------------------------------------- */
+
+.news {
+    padding: 30px 45px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.news dl {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 16px;
+    padding: 20px 0;
+}
+
+.news dt {
+    width: 40%;
+    padding-bottom: 10px;
+    border-bottom: 1px solid gray;
+    margin: 10px 0;
+}
+
+.news dd {
+    width: 60%;
+    margin: 10px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid gray;
+}
+
+.news dd a {
+    color: #15114F;
+}
+
+
+
+
+/* ------------------------------------------------------------
+plan
+------------------------------------------------------------- */
+
+.plan {
+    background-color: #C8ECFF;
+}
+
+.plan ul li p {
+    color: white;
+
+    position: absolute;
+    content: "";
+    color: white;
+    font-size: 16px;
+    bottom: 5px;
+    right: 40px;
+    z-index: 5;
+
+    transition: transform 0.3s ease;
+    transform-origin: left bottom;
+}
+
+.plan ul {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 50px;
+    margin-bottom: 80px;
+}
+
+.plan img {
+    vertical-align: bottom;
+    transition: transform 0.4s ease;
+}
+
+.plan li {
+    position: relative;
+}
+
+
+.plan li a::before {
+    position: absolute;
+    content: "";
+    box-shadow: 0 -30px 20px -5px #636262 inset;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.plan li a::after {
+    position: absolute;
+    content: "";
+    width: 25px;
+    height: 25px;
+    background-color: #363434;
+    border-radius: 50%;
+    right: 10px;
+    bottom: 6px;
+}
+
+.plan li a span.arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+    z-index: 3;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+
+.plan li a:hover::after,
+.plan li a:hover span.arrow {
+    opacity: 0;
+}
+
+.plan ul li a:hover img {
+    transform: scale(1.05);
+    opacity: 0.6;
+}
+
+.plan ul li a:hover p {
+    transform: scale(1.2);
+}
+
+
+
+
+/* ------------------------------------------------------------
+voice
+------------------------------------------------------------- */
+
+.voice {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.voice ul li {
+    background-color: #ffffff;
+    text-align: center;
+    margin-top: 50px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 50px;
+}
+
+.voice ul li img {
+    margin: 20px 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.voice .title {
+    padding: 20px 0;
+    border-bottom: 2px solid lightgrey;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bolder;
+}
+
+.voice ul li .text {
+    text-align: left;
+    width: 80%;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+    padding: 20px 0 50px;
+
+    font-size: 14px;
+}
+
+.voice .name {
+    width: 120px;
+    padding: 4px 0;
+    color: #ffffff;
+    background-color: #55A7D3;
+
+    margin: 0 auto;
+}
+
+
+
+/* ------------------------------------------------------------
+faq
+------------------------------------------------------------- */
+
+.faq {
+    background-color: #E4F5FF;
+}
+
+.faq dl {
+    border-bottom: 1px solid lightgray;
+    padding: 30px 0;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative;
+}
+
+.faq dt {
+    font-weight: bold;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.faq dt::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    background: #699AB8;
+    color: #fff;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 16px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+
+.faq dt:hover::after {
+    opacity: 0.6;
+}
+
+
+.faq dd {
+    display: none;
+    padding-top: 10px;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+.faq dl.open dt::after {
+    content: "−";
+    background: #55A7D3;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.faq dl.open dd {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ------------------------------------------------------------
+footer
+------------------------------------------------------------- */
+
+footer {
+    position: relative;
+    margin: 0 auto;
+    padding: 100px 0;
+    background-color: #cbe6fb;
+    opacity: 0.97;
+    border-radius: 0 0 50px 50px;
+}
+
+.footer_mainpage {
+    top: 100vh;
+}
+
+.footer-inner {
+    width: 50%;
+    margin: 0 auto;
+}
+
+
+.tel {
+    display: flex;
+    align-items: end;
+    padding: 30px 0;
+}
+
+.tel p {
+    font-size: 32px;
+    padding-left: 10px;
+}
+
+.sns {
+    display: flex;
+    justify-content: center;
+}
+
+.sns li {
+    padding-right: 10px;
+}
+
+.sns img {
+    width: 50px;
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.footer-logo {
+    width: 350px;
+    padding-top: 30px;
+
+    display: block;
+    margin: 0 auto;
+}
+
+.sns img:hover {
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* -----------------------------------------------------
+---------下層ページ共通---------
+------------------------------------------------------ */
+
+.company,
+.plan-detail,
+.modelplan {
+    background-color: #fff;
+    opacity: 0.9;
+    padding-top: 80px;
+    color: #74799E;
+    border-radius: 50px 50px 0 0;
+}
+
+
+
+
+/* -----------------------------------------------------
+---------会社概要---------
+------------------------------------------------------ */
+
+.company dl {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    padding: 50px 30px;
+}
+
+.company dt {
+    width: 40%;
+    padding: 30px 10px;
+    border-bottom: 1px solid #80A4E2;
+}
+
+.company dd {
+    width: 60%;
+    padding: 30px 10px;
+    border-bottom: 1px solid #80A4E2;
+}
+
+
+
+
+
+/* -----------------------------------------------------
+---------プランづくり---------
+------------------------------------------------------ */
+
+.plan-detail ul {
+    padding: 50px 80px 50px 80px;
+}
+
+.plan-detail li {
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+.plan-detail p {
+    padding-top: 13px;
+}
+
+.plan-detail .maintext {
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 8px;
+}
+
+.plan-detail {
+    position: relative;
+}
+
+.plan-detail ul.step {
+    list-style: none;
+    padding-left: 100px;
+    position: relative;
+}
+
+.plan-detail ul.step li {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+
+/* STEP文字 */
+.plan-detail ul.step li::after {
+    content: "Step";
+    position: absolute;
+    left: -45px;
+    top: 12px;
+    width: 30px;
+    text-align: center;
+    font-size: 15px;
+    color: #74799E;
+    font-family: monospace;
+}
+
+/* 左のステップ番号の丸 */
+.plan-detail ul.step li::before {
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;
+    left: -50px;
+    top: 27px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #55A7D3;
+    color: #fff;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    font-size: 20px;
+    font-family: monospace;
+}
+
+
+/* 縦の点線 */
+.plan-detail ul.step li .line {
+    position: absolute;
+    left: -32px;
+    top: 75px;
+    width: 2px;
+    height: calc(100% - 40px);
+    border-left: 2.5px dashed#699AB8;
+}
+
+.plan-detail ul.step li:last-child .line {
+    display: none;
+}
+
+.plan-detail ul.step {
+    counter-reset: step;
+}
+
+
+
+
+/* -----------------------------------------------------
+---------モデルプラン 沖縄大満喫プラン---------
+------------------------------------------------------ */
+
+.allplan {
+    padding: 50px;
+}
+
+.allplan ul li {
+    margin: 50px 0;
+    padding-top: 5px;
+    border-top: 2px solid lightgray;
+    border-bottom: 2px solid lightgray;
+    position: relative;
+}
+
+.allplan ul li:first-child {
+    margin: 0;
+}
+
+.allplan img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    padding-bottom: 3px;
+}
+
+
+.first-day ul li,
+.secound-day ul li,
+.third-day ul li {
+    display: flex;
+}
+
+/* ----day-title----- */
+
+.day-title {
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.day {
+    padding-left: 17px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.day-theme {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ----plan-contents----- */
+
+.plan-contents {
+    padding-left: 15px;
+}
+
+.plan-place {
+    padding: 10px 0 0 30px;
+    font-size: 16px;
+}
+
+.plan-text {
+    font-size: 14px;
+    padding: 7px 0 15px 0;
+}
+
+
+.secound-day,
+.third-day {
+    padding-top: 50px;
+}
+
+
+
+
+
+
+/* リストの下に縦の点線 */
+.allplan ul li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 200px;
+    top: calc(100% + 2px);
+    width: 0;
+    height: 50px;
+    border-left: 3px dotted lightgray;
+    transform: translateY(0);
+    z-index: 0;
+}
+
+.day-title::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 10px;
+    height: 25px;
+    background-color: #AAD7F0;
+    border-radius: 40%;
+}
+
+
+
+
+
+
+/* 親リストでカウンターをリセット */
+.allplan ul {
+    counter-reset: plan;
+}
+
+/* 各 li でカウントを進める */
+.allplan ul li {
+    counter-increment: plan;
+    position: relative;
+}
+
+/* .plan-contents の左にスペースを確保（数字用） */
+.plan-contents {
+    position: relative;
+}
+
+/* 正方形の数字バッジ（自動で数字が入る） */
+.plan-contents .plan-place::before {
+    content: counter(plan);
+    position: absolute;
+    left: 15px;
+    top: 7px;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    background: #AAD7F0;
+    color: #fff;
+    font-weight: 700;
+    font-family: monospace;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    font-size: 17px;
+}
+
+
+
+
+
+
+
+
+
+/* セクションの見た目（色はお好みで） */
+.wave-section {
+    position: relative;
+    background: #cfe8f5;
+    /* うすい水色 */
+    padding: 140px 24px;
+    /* 上下に波の高さ分の余白を確保 */
+    overflow: hidden;
+    border-radius: 24px;
+    /* 角丸が要らなければ外す */
+}
+
+/* 波コンテナ（上下） */
+.wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    /* viewBoxの高さと合わせる */
+    pointer-events: none;
+    /* クリック無効 */
+}
+
+.wave--top {
+    top: -1px;
+}
+
+/* 上端にピッタリ */
+.wave--bottom {
+    bottom: -1px;
+    transform: scaleY(-1);
+}
+
+/* 反転して下側に再利用 */
+
+.wave svg {
+    display: block;
+    width: 200%;
+    /* 2枚並べているので200%幅 */
+    height: 100%;
+}
+
+/* 移動するグループ。0→-50%まで移動＝ちょうど1枚分スライド */
+.wave-move {
+    animation: waveSlide 10s linear infinite;
+    fill: rgba(82, 197, 223, 0.9);
+    /* 波の色・不透明度 */
+}
+
+/* 奥のレイヤーは遅く＆薄く */
+.wave-move.slow {
+    animation-duration: 18s;
+}
+
+.fade {
+    fill: rgba(255, 255, 255, 0.5);
+}
+
+/* 無限ループのキーフレーム */
+@keyframes waveSlide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* 文字色など（必要なら） */
+.wave-section .main-theme {
+    color: #172554;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.wave-section p {
+    color: #0f172a;
+    line-height: 2;
+}
